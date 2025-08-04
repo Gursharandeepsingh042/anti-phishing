@@ -1,0 +1,317 @@
+#:import hex kivy.utils.get_color_from_hex
+#:import dp kivy.metrics.dp
+#:import sp kivy.metrics.sp
+#:import Window kivy.core.window.Window
+#:set button_height dp(50)
+
+<MobileFileChooser>:
+    orientation: 'vertical'
+    spacing: dp(15)
+    padding: dp(20)
+    size_hint: (0.9, None)
+    height: dp(200)
+    canvas.before:
+        Color:
+            rgba: hex('#ffffff')
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    
+    Label:
+        text: 'Choose Image Source'
+        size_hint_y: None
+        height: dp(30)
+        font_size: sp(18)
+        bold: True
+        color: hex('#2c3e50')
+    
+    Button:
+        text: 'Select from Gallery'
+        size_hint_y: None
+        height: button_height
+        background_normal: ''
+        background_color: hex('#3498db')
+        font_size: sp(16)
+        bold: True
+        on_release: root.choose_file()
+    
+    Button:
+        text: 'Take Photo'
+        size_hint_y: None
+        height: button_height
+        background_normal: ''
+        background_color: hex('#2ecc71')
+        font_size: sp(16)
+        bold: True
+        on_release: root.take_photo()
+
+<SteganographyScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(15)
+        spacing: dp(15)
+        canvas.before:
+            Color:
+                rgba: hex('#ecf0f1')
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        
+        BoxLayout:
+            size_hint_y: None
+            height: dp(50)
+            spacing: dp(10)
+            
+            Button:
+                text: '←'
+                size_hint_x: None
+                width: dp(50)
+                font_size: sp(24)
+                bold: True
+                background_normal: ''
+                background_color: hex('#4a6da7')
+                on_release: root.go_back()
+                
+            Label:
+                text: 'Secure Steganography'
+                font_size: sp(22)
+                bold: True
+                color: hex('#2c3e50')
+                halign: 'center'
+                valign: 'middle'
+        
+        GridLayout:
+            cols: 1
+            spacing: dp(15)
+            padding: dp(10)
+            size_hint_y: 0.8
+            
+            BoxLayout:
+                orientation: 'vertical'
+                spacing: dp(10)
+                padding: dp(15)
+                canvas.before:
+                    Color:
+                        rgba: hex('#ffffff')
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(15),]
+                
+                Label:
+                    text: 'Hide a Secret Message'
+                    font_size: sp(18)
+                    bold: True
+                    color: hex('#2c3e50')
+                    size_hint_y: None
+                    height: dp(30)
+                
+                Image:
+                    source: 'assets/encode_icon.png'
+                    size_hint_y: 0.3
+                    mipmap: True
+                
+                Button:
+                    text: 'Select Image & Encode'
+                    font_size: sp(16)
+                    bold: True
+                    background_normal: ''
+                    background_color: hex('#27ae60')
+                    on_release: root.show_file_chooser('encode')
+                    size_hint_y: None
+                    height: button_height
+                
+                Label:
+                    text: 'Encrypts message with AES-256 before hiding in image'
+                    font_size: sp(12)
+                    color: hex('#7f8c8d')
+                    size_hint_y: None
+                    height: dp(20)
+            
+            BoxLayout:
+                orientation: 'vertical'
+                spacing: dp(10)
+                padding: dp(15)
+                canvas.before:
+                    Color:
+                        rgba: hex('#ffffff')
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(15),]
+                
+                Label:
+                    text: 'Reveal Hidden Message'
+                    font_size: sp(18)
+                    bold: True
+                    color: hex('#2c3e50')
+                    size_hint_y: None
+                    height: dp(30)
+                
+                Image:
+                    source: 'assets/decode_icon.png'
+                    size_hint_y: 0.3
+                    mipmap: True
+                
+                Button:
+                    text: 'Select Image & Decode'
+                    font_size: sp(16)
+                    bold: True
+                    background_normal: ''
+                    background_color: hex('#2980b9')
+                    on_release: root.show_file_chooser('decode')
+                    size_hint_y: None
+                    height: button_height
+                
+                Label:
+                    text: 'Decrypts message with password if encrypted'
+                    font_size: sp(12)
+                    color: hex('#7f8c8d')
+                    size_hint_y: None
+                    height: dp(20)
+        
+        # Dedicated area for decoded messages
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_y: 0.2
+            padding: dp(10)
+            spacing: dp(5)
+            canvas.before:
+                Color:
+                    rgba: hex('#ffffff')
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [dp(10),]
+            
+            Label:
+                text: 'Decoded Message:'
+                size_hint_y: None
+                height: dp(25)
+                font_size: sp(16)
+                bold: True
+                color: hex('#2c3e50')
+            
+            ScrollView:
+                size_hint_y: 1
+                bar_width: dp(10)
+                bar_color: hex('#3498db')
+                Label:
+                    id: decoded_message_label
+                    text: 'No message decoded yet'
+                    size_hint_y: None
+                    height: max(self.texture_size[1], self.parent.height)
+                    text_size: (self.width, None)
+                    padding: (dp(10), dp(5))
+                    halign: 'left'
+                    valign: 'top'
+                    font_size: sp(16)
+                    color: hex('#2c3e50')
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(40)
+            spacing: dp(10)
+            padding: (dp(10), 0)
+            
+            Label:
+                text: 'Security:'
+                font_size: sp(14)
+                color: hex('#2c3e50')
+                size_hint_x: 0.3
+                halign: 'right'
+                
+            Label:
+                id: security_status
+                text: 'Ready'
+                font_size: sp(14)
+                bold: True
+                color: hex('#27ae60')
+                size_hint_x: 0.7
+                halign: 'left'
+
+<PasswordDialog>:
+    orientation: 'vertical'
+    spacing: dp(15)
+    padding: dp(20)
+    size_hint: (0.9, None)
+    height: dp(350) if not root.show_image else dp(400)
+    canvas.before:
+        Color:
+            rgba: hex('#ffffff')
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    
+    Image:
+        source: root.image_path
+        size_hint_y: None
+        height: dp(150) if root.show_image else 0
+        opacity: 1 if root.show_image else 0
+    
+    BoxLayout:
+        size_hint: (1, None)
+        height: dp(60)
+        spacing: dp(10)
+        
+        TextInput:
+            id: password_input
+            password: not root.show_password
+            hint_text: 'Enter password...'
+            font_size: sp(16)
+            size_hint_x: 0.7
+            multiline: False
+            padding: dp(15)
+        
+        BoxLayout:
+            size_hint_x: 0.3
+            spacing: dp(5)
+            
+            CheckBox:
+                id: show_password_check
+                size_hint_x: None
+                width: dp(50)
+                active: root.show_password
+                on_active: root.toggle_password(self.active)
+            
+            Label:
+                text: 'Show'
+                font_size: sp(16)
+                color: hex('#2c3e50')
+    
+    Button:
+        id: action_button
+        text: root.action_text
+        size_hint: (1, None)
+        height: button_height
+        background_normal: ''
+        background_color: hex('#3498db') if root.decode_mode else hex('#27ae60')
+        font_size: sp(16)
+        bold: True
+        on_release: root.perform_action()
+
+<ProgressDialog>:
+    orientation: 'vertical'
+    spacing: dp(15)
+    padding: dp(20)
+    size_hint: (0.8, None)
+    height: dp(180)
+    canvas.before:
+        Color:
+            rgba: hex('#ffffff')
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    
+    Label:
+        text: root.message
+        size_hint: (1, None)
+        height: dp(30)
+        font_size: sp(16)
+        color: hex('#2c3e50')
+    
+    ProgressBar:
+        id: progress_bar
+        max: 100
+        size_hint: (1, None)
+        height: dp(20)

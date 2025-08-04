@@ -1,0 +1,138 @@
+#:set bg_white [1, 1, 1, 1]
+#:set bg_orange [0.95, 0.6, 0.1, 1]
+#:set bg_gray [0.9, 0.9, 0.9, 1]
+#:set text_black [0, 0, 0, 1]
+#:set display_bg [0.95, 0.95, 0.95, 1]
+
+<CalculatorScreen>:
+    canvas.before:
+        Color:
+            rgba: 1, 1, 1, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: 'vertical'
+        spacing: dp(10)
+        padding: [dp(10), dp(10), dp(10), dp(5)]
+        
+        # Display Area
+        Label:
+            id: display
+            text: root.display_text
+            font_size: dp(40)
+            size_hint_y: 0.3
+            halign: 'right'
+            valign: 'middle'
+            text_size: self.width, None
+            color: text_black
+            canvas.before:
+                Color:
+                    rgba: display_bg
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+        # Button Grid
+        GridLayout:
+            cols: 4
+            rows: 5
+            spacing: dp(5)
+            padding: dp(5)
+            row_default_height: dp(70)
+            col_default_width: dp(70)
+            
+            # Row 1 - Top functions
+            CalculatorButton:
+                text: 'AC'
+                bg_color: bg_gray
+                on_release: root.on_button_press(self.text)
+            CalculatorButton:
+                text: u'\u232B'  # Unicode back symbol
+                bg_color: bg_gray
+                font_name: 'Arial'
+                on_release: root.on_button_press('⌫')
+            CalculatorButton:
+                text: '%'
+                bg_color: bg_gray
+                on_release: root.on_button_press(self.text)
+            CalculatorButton:
+                text: '÷'
+                bg_color: bg_orange
+                on_release: root.on_button_press(self.text)
+            
+            # Row 2
+            CalculatorButton:
+                text: '7'
+                on_release: root.on_button_press(self.text)
+            CalculatorButton:
+                text: '8'
+                on_release: root.on_button_press(self.text)
+            CalculatorButton:
+                text: '9'
+                on_release: root.on_button_press(self.text)
+            CalculatorButton:
+                text: '×'
+                bg_color: bg_orange
+                on_release: root.on_button_press(self.text)
+            
+            # Row 3
+            CalculatorButton:
+                text: '4'
+                on_release: root.on_button_press(self.text)
+            CalculatorButton:
+                text: '5'
+                on_release: root.on_button_press(self.text)
+            CalculatorButton:
+                text: '6'
+                on_release: root.on_button_press(self.text)
+            CalculatorButton:
+                text: '-'
+                bg_color: bg_orange
+                on_release: root.on_button_press(self.text)
+            
+            # Row 4
+            CalculatorButton:
+                text: '1'
+                on_release: root.on_button_press(self.text)
+            CalculatorButton:
+                text: '2'
+                on_release: root.on_button_press(self.text)
+            CalculatorButton:
+                text: '3'
+                on_release: root.on_button_press(self.text)
+            CalculatorButton:
+                text: '+'
+                bg_color: bg_orange
+                on_release: root.on_button_press(self.text)
+            
+            # Row 5 - Bottom row
+            CalculatorButton:
+                text: '0'
+                size_hint_x: None
+                width: dp(145)  # 2 columns width
+                on_release: root.on_button_press(self.text)
+            CalculatorButton:
+                text: '.'
+                on_release: root.on_button_press(self.text)
+            CalculatorButton:
+                text: '='
+                bg_color: bg_orange
+                on_release: root.on_button_press(self.text)
+
+<CalculatorButton>:
+    background_normal: ''
+    background_color: self.bg_color
+    color: text_black
+    font_size: dp(30)
+    bold: True
+    size_hint: (None, None) if self.text == '0' else (1, 1)
+    size: (dp(145), dp(70)) if self.text == '0' else (dp(70), dp(70))
+    canvas.before:
+        Color:
+            rgba: self.background_color
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(10)]
